@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multimodal Copilot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">Copilot</h1>
+      <p class="subtitle">Text • Voice • Image</p>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="text">
+        <span class="tab-icon">✏️</span>
+        <span>Text</span>
+      </button>
+      <button class="tab-btn" data-tab="select">
+        <span class="tab-icon">🎯</span>
+        <span>Select</span>
+      </button>
+      <button class="tab-btn" data-tab="voice">
+        <span class="tab-icon">🎤</span>
+        <span>Voice</span>
+      </button>
+      <button class="tab-btn" data-tab="image">
+        <span class="tab-icon">🖼️</span>
+        <span>Image</span>
+      </button>
+      <button class="tab-btn" data-tab="pdf">
+        <span class="tab-icon">📄</span>
+        <span>PDF</span>
+      </button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="tabs-content">
+      <!-- Text Tab -->
+      <div class="tab-content active" id="text">
+        <div class="input-group">
+          <textarea id="query" class="input-textarea" placeholder="Ask a question or request..."></textarea>
+          <button id="ask" class="btn btn-primary">
+            <span class="btn-icon">→</span>
+            <span class="btn-text">Send</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Select Text Tab -->
+      <div class="tab-content" id="select">
+        <div class="input-group">
+          <button id="selectTextBtn" class="btn btn-primary btn-large">
+            <span class="btn-icon">🎯</span>
+            <span class="btn-text">Enable Selection Mode</span>
+          </button>
+          <div style="margin-top: 16px; padding: 14px; background: #f0f7ff; border-radius: 8px; border-left: 3px solid #0066cc; font-size: 13px; line-height: 1.6; color: #333;">
+            <strong>How to use:</strong>
+            <ol style="margin: 8px 0 0 0; padding-left: 18px;">
+              <li>Click the button above to enable selection mode</li>
+              <li>Go to the webpage and select any text</li>
+              <li>A floating panel will appear with your selected text</li>
+              <li>Type your question and click "Analyze"</li>
+              <li>The AI will analyze just that text portion</li>
+            </ol>
+          </div>
+          <div style="margin-top: 14px; padding: 12px; background: #fff8e6; border-radius: 8px; border-left: 3px solid #f59e0b; font-size: 12px; color: #666;">
+            💡 <strong>Tip:</strong> The floating panel stays on the page so you can continue interacting with the website while the extension is active.
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice Tab -->
+      <div class="tab-content" id="voice">
+        <div class="input-group">
+          <button id="recordBtn" class="btn btn-voice">
+            <span class="voice-icon">🎤</span>
+            <span class="voice-text">Start Recording</span>
+          </button>
+          <span id="recordingIndicator" class="recording-indicator"></span>
+          <div id="transcriptText" class="transcript"></div>
+        </div>
+      </div>
+
+      <!-- Image Tab -->
+      <div class="tab-content" id="image">
+        <div class="input-group">
+          <!-- Analyze Image Section -->
+          <div>
+            <label for="imageInput" class="file-upload">
+              <input type="file" id="imageInput" class="file-input" accept="image/*">
+              <div class="file-label">
+                <div class="upload-icon">📸</div>
+                <div><strong>Upload Image</strong></div>
+                <div class="upload-text">PNG, JPG, GIF (max 5MB)</div>
+              </div>
+            </label>
+            <div id="imagePreview" class="image-preview"></div>
+            <textarea id="imagePrompt" class="input-textarea" placeholder="(Optional) Ask about the image..."></textarea>
+            <button id="askImage" class="btn btn-primary">
+              <span class="btn-icon">🔍</span>
+              <span class="btn-text">Analyze</span>
+            </button>
+          </div>
+
+          <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+            <label for="similarImageInput" class="file-upload">
+              <input type="file" id="similarImageInput" class="file-input" accept="image/*">
+              <div class="file-label">
+                <div class="upload-icon">🔎</div>
+                <div><strong>Find Similar Items</strong></div>
+                <div class="upload-text">Upload to search page</div>
+              </div>
+            </label>
+            <div id="similarImagePreview" class="image-preview"></div>
+            <button id="findSimilar" class="btn btn-primary">
+              <span class="btn-icon">✨</span>
+              <span class="btn-text">Find on Page</span>
+            </button>
+            <div id="similarResults" style="margin-top: 12px; display: none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF Tab -->
+      <div class="tab-content" id="pdf">
+        <div class="input-group">
+          <label for="pdfInput" class="file-upload">
+            <input type="file" id="pdfInput" class="file-input" accept=".pdf">
+            <div class="file-label">
+              <div class="upload-icon">📄</div>
+              <div><strong>Click to upload</strong> or drag and drop</div>
+              <div class="upload-text">PDF files only</div>
+            </div>
+          </label>
+          <div id="pdfPreview" class="pdf-preview"></div>
+          <button id="ingestPdf" class="btn btn-primary">
+            <span class="btn-icon">📥</span>
+            <span class="btn-text">Index PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Response -->
+    <div id="response" class="response"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pydantic
+faiss-cpu
+sentence-transformers
+python-multipart
+Pillow
+ollama
+transformers
+torch
+pdfplumber
+scipy
+soundfile
+openai-whisper
+numpy
+python-dotenv
